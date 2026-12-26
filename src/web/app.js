@@ -148,6 +148,14 @@ function explainCameraError(err) {
   return `${reasons[err.name] ?? "The camera didn't start."}\n(${err.name}: ${err.message})`;
 }
 
+function explainTrackingError(err) {
+  // Edge's enhanced security slows down sites you don't visit often, and that breaks the hand tracker.
+  const advice = navigator.userAgent.includes("Edg/")
+    ? "In Edge, this usually means enhanced security is on for this site. Click the icon just left of the web address, choose \"Enhance security for this site\" and turn it off. Then refresh the page. Or use Chrome."
+    : "Refresh the page to try again. If it keeps happening, try a different browser.";
+  return `The hand tracking stopped working. ${advice}\n(${err.message ?? err})`;
+}
+
 async function startCamera(deviceId) {
   stop();
   startSound();
@@ -267,13 +275,21 @@ function loop(now) {
       canvas.height = video.videoHeight;
       showPictureSize();
     }
-    hands = toScreen(handTracker.detectForVideo(video, now).landmarks, hands, SMOOTHING).sort(
-      (a, b) => a[0].x - b[0].x,
-    );
-    // Look for faces on every other frame, which leaves more time for the hands.
-    faceTurn = !faceTurn;
-    if (!$("glow-eyes").checked) faces = [];
-    else if (faceTurn) faces = toScreen(faceTracker.detectForVideo(video, now).faceLandmarks, faces, 0.25);
+    try {
+      hands = toScreen(handTracker.detectForVideo(video, now).landmarks, hands, SMOOTHING).sort(
+        (a, b) => a[0].x - b[0].x,
+      );
+      // Look for faces on every other frame, which leaves more time for the hands.
+      faceTurn = !faceTurn;
+      if (!$("glow-eyes").checked) faces = [];
+      else if (faceTurn) faces = toScreen(faceTracker.detectForVideo(video, now).faceLandmarks, faces, 0.25);
+    } catch (err) {
+      // Without this, the picture would just freeze on the first frame.
+      console.error(err);
+      stop();
+      say(explainTrackingError(err), true);
+      return;
+    }
     frameTimes = [...frameTimes.filter((t) => now - t < 1000), now];
     updateStats();
     updateSabers(now);
