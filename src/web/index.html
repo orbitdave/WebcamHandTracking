@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Webcam hand tracking</title>
   <link rel="stylesheet" href="style.css">
 </head>
@@ -11,11 +11,17 @@
   <video id="video" playsinline muted></video>
   <canvas id="stage"></canvas>
 
+  <!-- Sits on top of the canvas, so the countdown never appears in the recording. -->
+  <p id="countdown" role="status" hidden></p>
+
   <dl id="stats" hidden>
     <div><dt>Hands</dt><dd id="s-hands">0</dd></div>
+    <div class="detail"><dt>Picture</dt><dd id="s-picture">None</dd></div>
     <div><dt>Tracking FPS</dt><dd id="s-fps">0</dd></div>
     <div><dt>Gesture</dt><dd id="s-gesture">None</dd></div>
-    <div><dt>Spread</dt><dd id="s-spread">0%</dd></div>
+    <div class="detail"><dt>Spread</dt><dd id="s-spread">0%</dd></div>
+    <div class="detail"><dt>Eyes</dt><dd id="s-eyes">0</dd></div>
+    <div><dt>Pitch</dt><dd id="s-pitch">Silent</dd></div>
   </dl>
 
   <section id="start">
@@ -32,16 +38,24 @@
   </section>
 
   <form id="controls" hidden>
-    <label>Camera <select id="cameras"></select></label>
-    <label>Lines
-      <select id="mode">
-        <option value="match">Matching fingers</option>
-        <option value="web">Every finger to every finger</option>
-      </select>
-    </label>
-    <label><input id="show-video" type="checkbox" checked> Show video</label>
-    <label><input id="mirror" type="checkbox" checked> Mirror</label>
-    <button id="btn-stop" type="button">Stop</button>
+    <!-- On a phone these stay folded away until you tap Options. -->
+    <div id="options">
+      <label>Camera <select id="cameras"></select></label>
+      <label>Lines
+        <select id="mode">
+          <option value="match">Matching fingers</option>
+          <option value="web">Every finger to every finger</option>
+        </select>
+      </label>
+      <label><input id="sound" type="checkbox" checked> Sound</label>
+      <label><input id="saber" type="checkbox" checked> Light saber</label>
+      <label><input id="glow-eyes" type="checkbox" checked> Glowing eyes</label>
+      <label><input id="show-video" type="checkbox" checked> Show video</label>
+      <label><input id="mirror" type="checkbox" checked> Mirror</label>
+    </div>
+    <button id="btn-options" type="button" aria-expanded="false" aria-controls="options">Options</button>
+    <button id="btn-record" type="button">Record</button>
+    <button id="btn-stop" type="button">Stop camera</button>
   </form>
 
   <script type="module" src="app.js"></script>
