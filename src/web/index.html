@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Webcam hand tracking</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- The hidden video supplies frames; everything you see is drawn on the canvas. -->
+  <video id="video" playsinline muted></video>
+  <canvas id="stage"></canvas>
+
+  <dl id="stats" hidden>
+    <div><dt>Hands</dt><dd id="s-hands">0</dd></div>
+    <div><dt>Tracking FPS</dt><dd id="s-fps">0</dd></div>
+    <div><dt>Gesture</dt><dd id="s-gesture">None</dd></div>
+    <div><dt>Spread</dt><dd id="s-spread">0%</dd></div>
+  </dl>
+
+  <section id="start">
+    <h1>Hand tracking</h1>
+    <p>Hold both hands up to the camera to join your fingertips with light.</p>
+    <p id="message" role="status">Loading the hand-tracking model…</p>
+    <div class="row">
+      <button id="btn-camera" class="primary" disabled>Start camera</button>
+      <label class="button" id="file-label" aria-disabled="true">
+        Use a video file
+        <input id="file" type="file" accept="video/*" disabled>
+      </label>
+    </div>
+  </section>
+
+  <form id="controls" hidden>
+    <label>Camera <select id="cameras"></select></label>
+    <label>Lines
+      <select id="mode">
+        <option value="match">Matching fingers</option>
+        <option value="web">Every finger to every finger</option>
+      </select>
+    </label>
+    <label><input id="show-video" type="checkbox" checked> Show video</label>
+    <label><input id="mirror" type="checkbox" checked> Mirror</label>
+    <button id="btn-stop" type="button">Stop</button>
+  </form>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

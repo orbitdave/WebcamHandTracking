@@ -1,0 +1,56 @@
+:root {
+  --bg: #0e1116;
+  --panel: rgb(20 25 33 / 0.86);
+  --edge: #333d4b;
+  --text: #eef2f6;
+  --muted: #a9b4c2;
+  --accent: #ffc857;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body {
+  margin: 0;
+  height: 100vh;
+  overflow: hidden;
+  background: var(--bg);
+  color: var(--text);
+  font: 16px/1.5 "Segoe UI", system-ui, sans-serif;
+}
+/* Not display:none, because some browsers stop decoding a video that is. */
+#video { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+#stage { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+
+#stats {
+  position: absolute; top: 16px; left: 16px; margin: 0; padding: 10px 14px;
+  min-width: 190px; background: var(--panel); border: 1px solid var(--edge); border-radius: 8px;
+}
+#stats div { display: flex; justify-content: space-between; gap: 20px; }
+#stats dt { color: var(--muted); }
+#stats dd { margin: 0; font-weight: 600; font-variant-numeric: tabular-nums; }
+
+#start {
+  position: absolute; inset: 0; margin: auto; width: min(480px, calc(100% - 32px)); height: fit-content;
+  padding: 28px; background: var(--panel); border: 1px solid var(--edge); border-radius: 12px;
+}
+#start h1 { margin: 0 0 4px; font-size: 28px; line-height: 1.2; }
+#start p { margin: 0 0 16px; }
+#message { color: var(--muted); white-space: pre-line; }
+#message.error { color: #ffb4a8; }
+.row { display: flex; flex-wrap: wrap; gap: 10px; }
+
+button, .button, select {
+  font: inherit; color: var(--text); background: #252d39;
+  border: 1px solid var(--edge); border-radius: 6px; padding: 7px 14px; cursor: pointer;
+}
+select { padding: 5px 8px; max-width: 230px; }
+.primary { background: var(--accent); border-color: var(--accent); color: #1b1503; font-weight: 600; }
+button:disabled, .button[aria-disabled="true"] { opacity: 0.45; cursor: default; }
+.button input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+:focus-visible, .button:focus-within { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+#controls {
+  position: absolute; left: 50%; bottom: 16px; transform: translateX(-50%);
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px 18px;
+  width: max-content; max-width: calc(100% - 32px); padding: 10px 16px;
+  background: var(--panel); border: 1px solid var(--edge); border-radius: 10px;
+}
